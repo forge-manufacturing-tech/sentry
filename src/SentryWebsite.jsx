@@ -15,12 +15,16 @@ import {
     Network
 } from 'lucide-react';
 
+import sentryHero from './assets/sentry-hero.jpg';
+
 const SentryWebsite = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [activeIoView, setActiveIoView] = useState('ot'); // 'it' or 'ot'
 
     return (
         <div className="min-h-screen bg-neutral-950 text-white font-sans selection:bg-amber-500 selection:text-black">
+
+            {/* ... */}
 
             {/* Navigation */}
             <nav className="fixed w-full z-50 bg-neutral-950/80 backdrop-blur-md border-b border-neutral-800">
@@ -69,7 +73,7 @@ const SentryWebsite = () => {
                 {/* Background Image with Overlay */}
                 <div className="absolute inset-0 z-0">
                     <img
-                        src="https://lh3.googleusercontent.com/pw/AP1GczO3QH0KlmGtzMCh0BBJavzWwFiD_aOEsvJ-6cpaZLoNhaguc8CX3o5mK_Z2MyJC5f3C69cTUD5nKosEe1cVobvSPTNKP_LM3nVpzGIoaoFdYjH4ep37vK22STqBGgD_5jETlqSjmjXjZzh3H0fZrNOEeA=w1024-h559-s-no-gm"
+                        src={sentryHero}
                         alt="Sentry Device in Action"
                         className="w-full h-full object-cover"
                     />
@@ -477,7 +481,7 @@ const SentryWebsite = () => {
                         <span className="font-bold tracking-tighter text-neutral-300">SENTRY</span>
                     </div>
                     <div className="text-neutral-500 text-sm">
-                        &copy; 2024 Sentry Industrial Intelligence. All rights reserved.
+                        &copy; 2025 Sentry Industrial Intelligence. All rights reserved.
                     </div>
                 </div>
             </footer>
