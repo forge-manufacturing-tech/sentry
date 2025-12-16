@@ -13,7 +13,12 @@ import {
     HardHat,
     Factory,
     Cpu,
-    Eye
+    Eye,
+    Diamond,
+    Check,
+    Settings,
+    BarChart,
+    MousePointer2
 } from 'lucide-react';
 
 const SentryWebsite = () => {
@@ -82,13 +87,12 @@ const SentryWebsite = () => {
                             </div>
 
                             <h1 className="text-5xl lg:text-7xl font-bold tracking-tight mb-6 leading-tight text-white">
-                                Stop Lithium <br />
-                                Battery Fires <br />
-                                <span className="text-orange-500">Before They Crush.</span>
+                                Automated Hazard & <br />
+                                <span className="text-orange-500">Contaminant Detection.</span>
                             </h1>
 
                             <p className="text-xl text-slate-400 mb-8 max-w-lg leading-relaxed">
-                                The rugged optical sorting system that detects vapes and batteries on your recycling line and <span className="text-white font-semibold">automatically stops the belt</span>. Retrofits in 15 minutes.
+                                The only industrial vision system that stops fires (batteries/vapes), ensures purity (plastics/paper), and prevents downtime. Installs in minutes. Retrains in seconds.
                             </p>
 
                             <div className="flex flex-col sm:flex-row gap-4">
@@ -231,58 +235,134 @@ const SentryWebsite = () => {
                 </div>
             </section>
 
-            {/* The Solution Section */}
+            {/* The Solution Section (Capabilities) */}
             <section id="solution" className="py-24 bg-slate-950">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-16">
-                        <span className="text-orange-500 font-bold tracking-wider uppercase">Industrial Appliance</span>
-                        <h2 className="text-4xl font-bold mt-2 mb-6">Built for the Grind.</h2>
+                        <span className="text-orange-500 font-bold tracking-wider uppercase">Multi-Mission Capability</span>
+                        <h2 className="text-4xl font-bold mt-2 mb-6">One Camera. Multiple Missions.</h2>
                         <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-                            Sentry isn't just software. It's a military-grade hardware appliance designed to survive the harshest recycling environments.
+                            The Sentry system is designed to handle multiple detection tasks simultaneously, maximizing your ROI from day one.
                         </p>
                     </div>
 
                     <div className="grid lg:grid-cols-3 gap-8">
-                        {/* Feature 1 */}
+                        {/* Mission 1: Safety */}
                         <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-orange-500/50 transition-all group">
                             <div className="h-48 bg-slate-950 relative flex items-center justify-center border-b border-slate-800">
                                 <div className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:8px_8px] opacity-20"></div>
-                                <Eye className="w-20 h-20 text-blue-500 group-hover:scale-110 transition-transform duration-300" />
+                                <div className="flex gap-2">
+                                    <ShieldAlert className="w-16 h-16 text-red-500 group-hover:scale-110 transition-transform duration-300" />
+                                    <Flame className="w-16 h-16 text-orange-500 group-hover:scale-110 transition-transform duration-300" />
+                                </div>
                             </div>
                             <div className="p-8">
-                                <h3 className="text-2xl font-bold text-white mb-3">Vape Hunter™ Engine</h3>
+                                <h3 className="text-2xl font-bold text-white mb-3">Safety</h3>
                                 <p className="text-slate-400 leading-relaxed">
-                                    Detects what others miss. Our AI reads text warnings ("Flammable") and identifies crushed, non-cylindrical vapes that legacy sensors ignore.
+                                    Instant detection of Lithium-Ion batteries, vapes, and gas canisters. Auto-stop the line before explosion risks.
                                 </p>
                             </div>
                         </div>
 
-                        {/* Feature 2 */}
+                        {/* Mission 2: Purity */}
                         <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-orange-500/50 transition-all group relative">
                             <div className="h-48 bg-slate-950 relative flex items-center justify-center border-b border-slate-800">
                                 <div className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:8px_8px] opacity-20"></div>
-                                <StopCircle className="w-20 h-20 text-red-500 group-hover:scale-110 transition-transform duration-300" />
+                                <div className="flex gap-2">
+                                    <Diamond className="w-16 h-16 text-blue-400 group-hover:scale-110 transition-transform duration-300" />
+                                    <Check className="w-16 h-16 text-green-500 group-hover:scale-110 transition-transform duration-300" />
+                                </div>
                             </div>
                             <div className="p-8">
-                                <h3 className="text-2xl font-bold text-white mb-3">Hard Stop Mechanism</h3>
+                                <h3 className="text-2xl font-bold text-white mb-3">Purity</h3>
                                 <p className="text-slate-400 leading-relaxed">
-                                    Don't just count defects. Stop them. Sentry integrates directly with your conveyor's E-Stop circuit. When a hazard is detected, the belt kills instantly.
+                                    Identify high-value contaminants. Spot plastic film in paper lines or metal in plastic streams to avoid rejected bales.
                                 </p>
                             </div>
                         </div>
 
-                        {/* Feature 3 */}
+                        {/* Mission 3: Operations */}
                         <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-orange-500/50 transition-all group">
                             <div className="h-48 bg-slate-950 relative flex items-center justify-center border-b border-slate-800">
                                 <div className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:8px_8px] opacity-20"></div>
-                                <Cpu className="w-20 h-20 text-orange-500 group-hover:scale-110 transition-transform duration-300" />
+                                <div className="flex gap-2">
+                                    <Settings className="w-16 h-16 text-slate-400 group-hover:scale-110 transition-transform duration-300" />
+                                    <BarChart className="w-16 h-16 text-purple-500 group-hover:scale-110 transition-transform duration-300" />
+                                </div>
                             </div>
                             <div className="p-8">
-                                <h3 className="text-2xl font-bold text-white mb-3">Sentry OS</h3>
+                                <h3 className="text-2xl font-bold text-white mb-3">Operations</h3>
                                 <p className="text-slate-400 leading-relaxed">
-                                    Built on a Rust-based, military-grade embedded OS. No Windows updates. No system hangs. No rebooting. It’s an always-on safety layer.
+                                    Monitor line flow. Detect jams, count volume, or train your own custom agents to spot specific defects in real-time.
                                 </p>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Teacher Mode Section */}
+            <section className="py-24 bg-slate-900 border-t border-slate-800">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="grid lg:grid-cols-2 gap-16 items-center">
+                         {/* Visual Side */}
+                        <div className="order-2 lg:order-1 relative">
+                            <div className="bg-slate-950 rounded-xl border border-slate-700 p-2 shadow-2xl">
+                                <div className="bg-slate-800 rounded-t-lg p-2 flex items-center gap-2 mb-1">
+                                    <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                                    <span className="text-xs text-slate-400 ml-2">Sentry_Training_Mode.exe</span>
+                                </div>
+                                <div className="relative aspect-video bg-neutral-800 rounded overflow-hidden group cursor-crosshair">
+                                    <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=2070&auto=format&fit=crop" alt="Waste Stream" className="w-full h-full object-cover opacity-50 grayscale" />
+
+                                    {/* Bounding Box Interaction */}
+                                    <div className="absolute top-1/3 left-1/3 w-32 h-32 border-2 border-orange-500 bg-orange-500/10">
+                                        <div className="absolute -bottom-6 left-0 bg-orange-600 text-white text-[10px] font-bold px-1 uppercase">New Detergent Bottle</div>
+                                        <div className="absolute -right-3 -bottom-3 text-white drop-shadow-md">
+                                            <MousePointer2 className="fill-white text-black" size={24} />
+                                        </div>
+                                    </div>
+
+                                    {/* Training Dialog */}
+                                    <div className="absolute bottom-4 right-4 bg-slate-900 border border-slate-700 p-4 rounded-lg shadow-xl w-64">
+                                        <label className="text-xs text-slate-400 block mb-1">Label Class</label>
+                                        <div className="font-mono text-sm text-white font-bold mb-3 border-b border-slate-700 pb-2">HDPE_Bottle_Brand_X</div>
+                                        <button className="w-full bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold py-2 rounded transition-colors uppercase tracking-wide">
+                                            Learn Object
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Content Side */}
+                        <div className="order-1 lg:order-2">
+                             <div className="inline-flex items-center gap-2 text-orange-500 font-bold mb-6 uppercase tracking-wider">
+                                <Zap size={20} />
+                                Teacher Mode
+                            </div>
+                            <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-white leading-tight">
+                                Adapts to Your <br />Waste Stream.
+                            </h2>
+                            <p className="text-xl text-slate-400 mb-8 leading-relaxed">
+                                Waste streams change. Sentry changes with them. Did a new type of vape appear this week? Highlight it, label it, and Sentry learns it instantly. No waiting for software updates.
+                            </p>
+                            <ul className="space-y-4">
+                                <li className="flex items-center gap-3 text-slate-300">
+                                    <Check className="text-green-500 shrink-0" size={20} />
+                                    <span>Retrain models on-site in minutes, not months.</span>
+                                </li>
+                                <li className="flex items-center gap-3 text-slate-300">
+                                    <Check className="text-green-500 shrink-0" size={20} />
+                                    <span>Zero coding required. If you can draw a box, you can train Sentry.</span>
+                                </li>
+                                <li className="flex items-center gap-3 text-slate-300">
+                                    <Check className="text-green-500 shrink-0" size={20} />
+                                    <span>Share new detection models across all your facilities instantly.</span>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -376,6 +456,44 @@ const SentryWebsite = () => {
                             </div>
                             <h3 className="text-xl font-bold text-white mb-2">3. Act</h3>
                             <p className="text-slate-400 px-4">Relay triggers. Belt stops. Red light spins. Hazard removed.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Use Cases Strip */}
+            <section className="py-20 bg-slate-950 border-t border-slate-800">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                     <div className="text-center mb-12">
+                        <span className="text-slate-500 font-medium uppercase tracking-widest text-sm">Trusted in Critical Environments</span>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-8">
+                        {/* Use Case 1 */}
+                        <div className="bg-slate-900/50 border border-slate-800 p-8 rounded-xl flex flex-col items-center text-center hover:bg-slate-900 transition-colors">
+                            <div className="w-12 h-12 bg-green-900/20 rounded-lg flex items-center justify-center mb-4 text-green-500 border border-green-900/30">
+                                <Factory size={24} />
+                            </div>
+                            <h3 className="text-white font-bold text-lg mb-2">MRFs & Recycling</h3>
+                            <p className="text-slate-500 text-sm">Battery detection, Purity sorting</p>
+                        </div>
+
+                        {/* Use Case 2 */}
+                        <div className="bg-slate-900/50 border border-slate-800 p-8 rounded-xl flex flex-col items-center text-center hover:bg-slate-900 transition-colors">
+                            <div className="w-12 h-12 bg-blue-900/20 rounded-lg flex items-center justify-center mb-4 text-blue-500 border border-blue-900/30">
+                                <Settings size={24} />
+                            </div>
+                            <h3 className="text-white font-bold text-lg mb-2">Scrap Metal</h3>
+                            <p className="text-slate-500 text-sm">Gas tank detection, Cylinder sorting</p>
+                        </div>
+
+                         {/* Use Case 3 */}
+                        <div className="bg-slate-900/50 border border-slate-800 p-8 rounded-xl flex flex-col items-center text-center hover:bg-slate-900 transition-colors">
+                            <div className="w-12 h-12 bg-purple-900/20 rounded-lg flex items-center justify-center mb-4 text-purple-500 border border-purple-900/30">
+                                <Cpu size={24} />
+                            </div>
+                            <h3 className="text-white font-bold text-lg mb-2">Manufacturing</h3>
+                            <p className="text-slate-500 text-sm">Assembly verification, Part counting (Coming Soon)</p>
                         </div>
                     </div>
                 </div>
