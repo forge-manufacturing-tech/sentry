@@ -1,56 +1,53 @@
 import React, { useState } from 'react';
 import {
-    Cpu,
-    Eye,
-    Zap,
-    Server,
-    MessageSquare,
-    ShieldCheck,
+    AlertTriangle,
+    Flame,
+    ShieldAlert,
+    StopCircle,
+    Activity,
     Menu,
     X,
     ChevronRight,
-    Monitor,
-    Cable,
-    Usb,
-    Network
+    Zap,
+    Ban,
+    HardHat,
+    Factory,
+    Cpu,
+    Eye
 } from 'lucide-react';
-
-import sentryHero from './assets/sentry-hero.jpg';
 
 const SentryWebsite = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [activeIoView, setActiveIoView] = useState('ot'); // 'it' or 'ot'
 
     return (
-        <div className="min-h-screen bg-neutral-950 text-white font-sans selection:bg-amber-500 selection:text-black">
-
-            {/* ... */}
+        <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-orange-600 selection:text-white">
 
             {/* Navigation */}
-            <nav className="fixed w-full z-50 bg-neutral-950/80 backdrop-blur-md border-b border-neutral-800">
+            <nav className="fixed w-full z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-700">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex items-center justify-between h-16">
+                    <div className="flex items-center justify-between h-20">
                         <div className="flex items-center gap-2">
-                            <div className="w-8 h-8 bg-amber-500 rounded-sm flex items-center justify-center">
-                                <Eye className="text-black w-5 h-5" />
+                            <div className="w-10 h-10 bg-orange-600 rounded-sm flex items-center justify-center border border-orange-500 shadow-lg shadow-orange-900/50">
+                                <ShieldAlert className="text-white w-6 h-6" />
                             </div>
-                            <span className="font-bold text-xl tracking-tighter">SENTRY</span>
+                            <span className="font-bold text-2xl tracking-tighter text-white">SENTRY</span>
                         </div>
 
                         <div className="hidden md:block">
                             <div className="ml-10 flex items-baseline space-x-8">
-                                <a href="#product" className="hover:text-amber-500 transition-colors">The Hardware</a>
-                                <a href="#specs" className="hover:text-amber-500 transition-colors">Specs</a>
-                                <a href="#demo" className="hover:text-amber-500 transition-colors">Live Demo</a>
-                                <button className="bg-amber-500 text-black px-4 py-2 rounded font-semibold hover:bg-amber-400 transition-colors">
-                                    Pre-order
+                                <a href="#problem" className="text-slate-300 hover:text-orange-500 font-medium transition-colors">The Threat</a>
+                                <a href="#solution" className="text-slate-300 hover:text-orange-500 font-medium transition-colors">Solution</a>
+                                <a href="#comparison" className="text-slate-300 hover:text-orange-500 font-medium transition-colors">Compare</a>
+                                <a href="#specs" className="text-slate-300 hover:text-orange-500 font-medium transition-colors">Specs</a>
+                                <button className="bg-orange-600 text-white px-5 py-2.5 rounded font-bold hover:bg-orange-500 transition-all shadow-lg hover:shadow-orange-900/20 uppercase tracking-wide text-sm">
+                                    Request Pilot
                                 </button>
                             </div>
                         </div>
 
                         <div className="md:hidden">
-                            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-gray-300 hover:text-white">
-                                {isMenuOpen ? <X /> : <Menu />}
+                            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-slate-300 hover:text-white p-2">
+                                {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
                             </button>
                         </div>
                     </div>
@@ -58,435 +55,398 @@ const SentryWebsite = () => {
 
                 {/* Mobile Menu */}
                 {isMenuOpen && (
-                    <div className="md:hidden bg-neutral-900 border-b border-neutral-800">
-                        <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                            <a href="#product" className="block px-3 py-2 text-base font-medium hover:text-amber-500">The Hardware</a>
-                            <a href="#specs" className="block px-3 py-2 text-base font-medium hover:text-amber-500">Specs</a>
-                            <a href="#demo" className="block px-3 py-2 text-base font-medium hover:text-amber-500">Live Demo</a>
+                    <div className="md:hidden bg-slate-900 border-b border-slate-700">
+                        <div className="px-2 pt-2 pb-4 space-y-1 sm:px-3">
+                            <a href="#problem" className="block px-3 py-3 text-lg font-medium text-slate-300 hover:text-orange-500">The Threat</a>
+                            <a href="#solution" className="block px-3 py-3 text-lg font-medium text-slate-300 hover:text-orange-500">Solution</a>
+                            <a href="#comparison" className="block px-3 py-3 text-lg font-medium text-slate-300 hover:text-orange-500">Compare</a>
+                            <button className="w-full mt-4 bg-orange-600 text-white px-5 py-3 rounded font-bold hover:bg-orange-500 transition-colors uppercase">
+                                Request Pilot
+                            </button>
                         </div>
                     </div>
                 )}
             </nav>
 
             {/* Hero Section */}
-            <header className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-[80vh] flex flex-col justify-center">
-                {/* Background Image with Overlay */}
-                <div className="absolute inset-0 z-0">
-                    <img
-                        src={sentryHero}
-                        alt="Sentry Device in Action"
-                        className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-neutral-950/90 via-neutral-950/80 to-neutral-900"></div>
-                </div>
+            <header className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-[90vh] flex flex-col justify-center bg-slate-950">
+                {/* Background Texture */}
+                <div className="absolute inset-0 z-0 opacity-20 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px]"></div>
 
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900/80 backdrop-blur border border-neutral-800 text-amber-500 text-sm font-medium mb-6">
-                        <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
-                        </span>
-                        Generative AI on the Edge
-                    </div>
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div className="grid lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-orange-900/30 border border-orange-700/50 text-orange-500 text-sm font-bold mb-6 uppercase tracking-wider">
+                                <Flame size={16} className="animate-pulse" />
+                                Fire Prevention System
+                            </div>
 
-                    <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-8 leading-tight drop-shadow-2xl">
-                        The first sensor that <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-500 to-amber-700">
-                            thinks like you.
-                        </span>
-                    </h1>
+                            <h1 className="text-5xl lg:text-7xl font-bold tracking-tight mb-6 leading-tight text-white">
+                                Stop Lithium <br />
+                                Battery Fires <br />
+                                <span className="text-orange-500">Before They Crush.</span>
+                            </h1>
 
-                    <p className="max-w-2xl mx-auto text-xl text-neutral-300 mb-10 drop-shadow-md">
-                        AMD Strix Halo. 128GB Unified VRAM. Integrated Global Shutter Vision.
-                        <br className="hidden md:block" /> No Cloud. No Code. Just pure, local intelligence.
-                    </p>
+                            <p className="text-xl text-slate-400 mb-8 max-w-lg leading-relaxed">
+                                The rugged optical sorting system that detects vapes and batteries on your recycling line and <span className="text-white font-semibold">automatically stops the belt</span>. Retrofits in 15 minutes.
+                            </p>
 
-                    <div className="flex flex-col sm:flex-row justify-center gap-4">
-                        <button className="bg-amber-500 text-black px-8 py-4 rounded-lg font-bold text-lg hover:bg-amber-400 transition-all shadow-[0_0_20px_rgba(245,158,11,0.3)]">
-                            Configure Your Sentry
-                        </button>
-                        <button className="px-8 py-4 rounded-lg font-bold text-lg border border-neutral-500 bg-neutral-950/50 backdrop-blur hover:bg-neutral-900 transition-all flex items-center justify-center gap-2">
-                            <Monitor size={20} /> Watch the Reveal
-                        </button>
+                            <div className="flex flex-col sm:flex-row gap-4">
+                                <button className="bg-orange-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-orange-500 transition-all shadow-[0_0_20px_rgba(234,88,12,0.4)] flex items-center justify-center gap-2 uppercase tracking-wide">
+                                    Request Pilot <ChevronRight size={20} />
+                                </button>
+                                <button className="px-8 py-4 rounded-lg font-bold text-lg border-2 border-slate-700 bg-transparent hover:bg-slate-800 text-slate-300 transition-all flex items-center justify-center gap-2 uppercase tracking-wide">
+                                    Prevent Downtime
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Visual: Split Comparison */}
+                        <div className="relative">
+                            <div className="relative bg-slate-900 rounded-2xl border-4 border-slate-800 shadow-2xl overflow-hidden aspect-video group">
+                                {/* Simulated Split View */}
+                                <div className="absolute inset-0 flex">
+                                    {/* Left: Normal View */}
+                                    <div className="w-1/2 bg-neutral-800 relative overflow-hidden border-r-2 border-white/20">
+                                        <div className="absolute inset-0 opacity-40 grayscale bg-[url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center"></div>
+                                        <div className="absolute top-4 left-4 bg-black/50 px-2 py-1 rounded text-xs font-mono text-white">FEED: CAM-01</div>
+                                    </div>
+
+                                    {/* Right: Sentry View */}
+                                    <div className="w-1/2 bg-neutral-800 relative overflow-hidden">
+                                        <div className="absolute inset-0 opacity-60 bg-[url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center"></div>
+
+                                        {/* Detection Overlay */}
+                                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-16 border-4 border-red-600 shadow-[0_0_30px_rgba(220,38,38,0.6)] animate-pulse flex flex-col items-center justify-between pb-1">
+                                            <div className="bg-red-600 text-white text-[10px] font-bold px-1 w-full text-center uppercase tracking-tighter">LI-ION DETECTED</div>
+                                        </div>
+
+                                        <div className="absolute top-4 right-4 bg-red-900/80 border border-red-600 px-3 py-1 rounded text-xs font-bold text-red-100 flex items-center gap-2 animate-pulse">
+                                            <StopCircle size={14} /> STOPPING BELT
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Center Divider */}
+                                <div className="absolute inset-y-0 left-1/2 w-1 bg-white/50 -translate-x-1/2 z-10"></div>
+                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-black/80 text-white text-xs font-bold px-3 py-1 rounded-full border border-slate-600 z-20">
+                                    VS
+                                </div>
+                            </div>
+
+                            {/* Decorative Elements */}
+                            <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-orange-600/20 blur-3xl rounded-full pointer-events-none"></div>
+                        </div>
                     </div>
                 </div>
             </header>
 
-            {/* The Product Viz - Split I/O Concept */}
-            <section id="product" className="py-24 bg-neutral-900 relative">
+            {/* The Problem Section */}
+            <section id="problem" className="py-24 bg-slate-900 border-t border-slate-800">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="mb-16 text-center">
-                        <h2 className="text-3xl font-bold mb-4">A Unibody Powerhouse</h2>
-                        <p className="text-neutral-400">Designed for the Data Scientist. Built for the Electrician.</p>
+                    <div className="text-center mb-16">
+                        <div className="inline-flex items-center gap-2 text-orange-500 font-bold mb-4 uppercase tracking-wider">
+                            <AlertTriangle size={20} />
+                            Critical Risk Factor
+                        </div>
+                        <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-white">The Hidden Threat in Your Waste Stream.</h2>
+                        <p className="text-xl text-slate-400 max-w-2xl mx-auto">
+                            Disposable vapes and lithium-ion batteries are causing record numbers of MRF fires.
+                            Human spotters miss them. Thermal cameras only catch them <span className="text-white italic">after</span> they ignite.
+                        </p>
                     </div>
 
-                    <div className="grid lg:grid-cols-2 gap-16 items-center">
-
-                        {/* Interactive Hardware Schematic */}
-                        <div className="relative group perspective-1000">
-                            <div className="relative bg-neutral-800 rounded-3xl border border-neutral-700 p-8 shadow-2xl transition-all duration-500 transform hover:scale-[1.02]">
-
-                                {/* Device Chassis Representation */}
-                                <div className="aspect-[4/3] relative bg-neutral-950 rounded-2xl border border-neutral-800 overflow-hidden flex flex-col">
-
-                                    {/* Top: The Camera & Heatsink */}
-                                    <div className="flex-1 bg-gradient-to-br from-neutral-800 to-neutral-900 relative p-6 flex flex-col items-center justify-center border-b border-neutral-800">
-                                        {/* Heatsink Fins Pattern */}
-                                        <div className="absolute inset-x-0 top-0 h-4 flex justify-between px-8 opacity-30">
-                                            {[...Array(20)].map((_, i) => (
-                                                <div key={i} className="w-1 h-full bg-black"></div>
-                                            ))}
-                                        </div>
-
-                                        {/* The Lens */}
-                                        <div className="w-32 h-32 rounded-full bg-neutral-950 border-4 border-neutral-700 flex items-center justify-center shadow-2xl ring-1 ring-amber-500/20 relative z-10">
-                                            <div className="w-24 h-24 rounded-full bg-neutral-900 border-2 border-neutral-600 flex items-center justify-center overflow-hidden">
-                                                <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-blue-900 to-purple-900 opacity-60 mix-blend-overlay"></div>
-                                                <div className="absolute w-2 h-2 bg-white rounded-full top-6 left-6 blur-[1px]"></div>
-                                            </div>
-                                            <span className="absolute -bottom-8 text-xs font-mono text-neutral-500">Sony IMX Global Shutter</span>
-                                        </div>
-
-                                        <div className="absolute top-6 right-6 flex gap-2">
-                                            <span className="px-2 py-1 bg-neutral-950 rounded text-xs text-amber-500 border border-amber-500/30 font-mono">
-                                                STRIX HALO INSIDE
-                                            </span>
-                                        </div>
+                    <div className="grid md:grid-cols-2 gap-12 items-center">
+                        <div className="bg-slate-950 p-8 rounded-2xl border border-slate-800 shadow-xl">
+                            <h3 className="text-2xl font-bold mb-6 flex items-center gap-3">
+                                <Activity className="text-red-500" />
+                                Facility Fire Incidents (Year over Year)
+                            </h3>
+                            {/* Simple CSS Chart */}
+                            <div className="space-y-6">
+                                <div>
+                                    <div className="flex justify-between text-sm text-slate-400 mb-2">
+                                        <span>2020</span>
+                                        <span>264 Incidents</span>
                                     </div>
-
-                                    {/* Bottom: The Split I/O Deck */}
-                                    <div className="h-32 bg-neutral-900 flex">
-
-                                        {/* Side A: IT Ports */}
-                                        <div
-                                            className={`flex-1 p-4 border-r border-neutral-800 transition-colors cursor-pointer ${activeIoView === 'it' ? 'bg-neutral-800/50' : 'hover:bg-neutral-900'}`}
-                                            onClick={() => setActiveIoView('it')}
-                                        >
-                                            <div className="text-xs text-neutral-500 font-mono mb-2 uppercase tracking-wider">Side A: IT Interface</div>
-                                            <div className="flex justify-around items-center h-12">
-                                                <div className="group/port flex flex-col items-center gap-1">
-                                                    <div className="h-2 w-8 bg-neutral-700 rounded-sm mb-1 group-hover/port:bg-white transition-colors"></div>
-                                                    <Usb size={14} className="text-neutral-600" />
-                                                </div>
-                                                <div className="group/port flex flex-col items-center gap-1">
-                                                    <div className="h-6 w-8 bg-neutral-700 rounded-sm mb-1 border-t-4 border-neutral-600 group-hover/port:bg-white transition-colors"></div>
-                                                    <Network size={14} className="text-neutral-600" />
-                                                </div>
-                                                <div className="group/port flex flex-col items-center gap-1">
-                                                    <div className="h-2 w-10 bg-neutral-700 rounded-sm mb-1 group-hover/port:bg-white transition-colors"></div>
-                                                    <Monitor size={14} className="text-neutral-600" />
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        {/* Side B: OT Ports (Terminal Block) */}
-                                        <div
-                                            className={`flex-1 p-4 transition-colors cursor-pointer ${activeIoView === 'ot' ? 'bg-neutral-800/50' : 'hover:bg-neutral-900'}`}
-                                            onClick={() => setActiveIoView('ot')}
-                                        >
-                                            <div className="text-xs text-amber-500/80 font-mono mb-2 uppercase tracking-wider">Side B: Industrial Control</div>
-                                            <div className="flex items-center justify-center h-12">
-                                                {/* Terminal Block Visual */}
-                                                <div className="bg-green-700 h-10 w-full rounded-sm flex items-center justify-between px-2 border-b-4 border-neutral-950 shadow-inner">
-                                                    {[1, 2, 3, 4, 5, 6].map(pin => (
-                                                        <div key={pin} className="w-3 h-3 bg-neutral-300 rounded-full border border-neutral-400 shadow-sm flex items-center justify-center">
-                                                            <div className="w-1 h-1 bg-neutral-800 rounded-full"></div>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        </div>
-
+                                    <div className="h-4 bg-slate-800 rounded-full overflow-hidden">
+                                        <div className="h-full bg-slate-600 w-[40%]"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div className="flex justify-between text-sm text-slate-400 mb-2">
+                                        <span>2022</span>
+                                        <span>390 Incidents</span>
+                                    </div>
+                                    <div className="h-4 bg-slate-800 rounded-full overflow-hidden">
+                                        <div className="h-full bg-orange-800 w-[65%]"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div className="flex justify-between text-sm font-bold text-white mb-2">
+                                        <span>2024 (Projected)</span>
+                                        <span className="text-red-500">Record High</span>
+                                    </div>
+                                    <div className="h-4 bg-slate-800 rounded-full overflow-hidden relative">
+                                        <div className="h-full bg-red-600 w-[90%] animate-pulse"></div>
                                     </div>
                                 </div>
                             </div>
+                            <p className="mt-6 text-sm text-slate-500 italic">*Data aggregated from waste industry reports.</p>
                         </div>
 
-                        {/* Explainer Text */}
                         <div className="space-y-8">
-                            {activeIoView === 'it' ? (
-                                <div className="animate-in fade-in slide-in-from-right-4 duration-300">
-                                    <div className="w-12 h-12 bg-neutral-800 rounded-lg flex items-center justify-center mb-4 text-blue-400">
-                                        <Monitor />
+                            <h3 className="text-2xl font-bold text-white mb-6">The Real Cost of Ignition</h3>
+                            <ul className="space-y-6">
+                                <li className="flex items-start gap-4">
+                                    <div className="w-12 h-12 bg-red-900/30 rounded-lg flex items-center justify-center shrink-0 border border-red-900/50">
+                                        <Factory className="text-red-500 w-6 h-6" />
                                     </div>
-                                    <h3 className="text-2xl font-bold mb-2">Side A: The Data Center</h3>
-                                    <p className="text-neutral-400 mb-6 leading-relaxed">
-                                        Standard connectivity for debugging and peripherals. Plug in a monitor via HDMI to see the Strix Halo powered desktop environment, or connect via Ethernet for telemetry.
-                                    </p>
-                                    <ul className="space-y-3">
-                                        <li className="flex items-center gap-3 text-sm">
-                                            <div className="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
-                                            <span className="text-white font-mono">1x HDMI 2.1 (4K Output)</span>
-                                        </li>
-                                        <li className="flex items-center gap-3 text-sm">
-                                            <div className="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
-                                            <span className="text-white font-mono">2.5 GbE Ethernet</span>
-                                        </li>
-                                        <li className="flex items-center gap-3 text-sm">
-                                            <div className="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
-                                            <span className="text-white font-mono">2x USB 4.0</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            ) : (
-                                <div className="animate-in fade-in slide-in-from-right-4 duration-300">
-                                    <div className="w-12 h-12 bg-neutral-800 rounded-lg flex items-center justify-center mb-4 text-amber-500">
-                                        <Cable />
+                                    <div>
+                                        <h4 className="font-bold text-lg text-white">Massive Insurance Premiums</h4>
+                                        <p className="text-slate-400">Facilities with fire history face 30-50% rate hikes or total coverage denial.</p>
                                     </div>
-                                    <h3 className="text-2xl font-bold mb-2">Side B: The Control Loop</h3>
-                                    <p className="text-neutral-400 mb-6 leading-relaxed">
-                                        No soldering. No dongles. A dedicated, pluggable Phoenix Contact interface handles
-                                        power and I/O. Compatible with every PLC from 1980 to today.
-                                    </p>
-                                    <ul className="space-y-3">
-                                        <li className="flex items-center gap-3 text-sm">
-                                            <div className="w-1.5 h-1.5 bg-amber-500 rounded-full"></div>
-                                            <span className="text-white font-mono">Pins 1-2: 12-24V DC Power In</span>
-                                        </li>
-                                        <li className="flex items-center gap-3 text-sm">
-                                            <div className="w-1.5 h-1.5 bg-amber-500 rounded-full"></div>
-                                            <span className="text-white font-mono">Pin 3: Opto-Isolated Trigger IN (5V)</span>
-                                        </li>
-                                        <li className="flex items-center gap-3 text-sm">
-                                            <div className="w-1.5 h-1.5 bg-amber-500 rounded-full"></div>
-                                            <span className="text-white font-mono">Pin 4: Relay Digital OUT (Pass/Fail)</span>
-                                        </li>
-                                        <li className="flex items-center gap-3 text-sm">
-                                            <div className="w-1.5 h-1.5 bg-amber-500 rounded-full"></div>
-                                            <span className="text-white font-mono">Pin 5-6: 0-10V Analog OUT</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            )}
+                                </li>
+                                <li className="flex items-start gap-4">
+                                    <div className="w-12 h-12 bg-orange-900/30 rounded-lg flex items-center justify-center shrink-0 border border-orange-900/50">
+                                        <Ban className="text-orange-500 w-6 h-6" />
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-lg text-white">Unplanned Downtime</h4>
+                                        <p className="text-slate-400">A single belt fire can shut down operations for weeks while equipment is replaced.</p>
+                                    </div>
+                                </li>
+                                <li className="flex items-start gap-4">
+                                    <div className="w-12 h-12 bg-yellow-900/30 rounded-lg flex items-center justify-center shrink-0 border border-yellow-900/50">
+                                        <HardHat className="text-yellow-500 w-6 h-6" />
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-lg text-white">Risk to Employee Safety</h4>
+                                        <p className="text-slate-400">Toxic fumes and explosions put your most valuable asset—your people—in danger.</p>
+                                    </div>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* Feature Grid */}
-            <section className="py-24 bg-neutral-950">
+            {/* The Solution Section */}
+            <section id="solution" className="py-24 bg-slate-950">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid md:grid-cols-3 gap-8">
-                        <div className="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 hover:border-amber-500/50 transition-colors group">
-                            <Cpu className="w-10 h-10 text-amber-500 mb-4 group-hover:scale-110 transition-transform" />
-                            <h3 className="text-xl font-bold mb-2">AMD Strix Halo</h3>
-                            <p className="text-neutral-400 text-sm leading-relaxed">
-                                The most powerful APU ever placed in a sensor. Dedicated NPU and massive GPU cores crush industrial workloads.
-                            </p>
+                    <div className="text-center mb-16">
+                        <span className="text-orange-500 font-bold tracking-wider uppercase">Industrial Appliance</span>
+                        <h2 className="text-4xl font-bold mt-2 mb-6">Built for the Grind.</h2>
+                        <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+                            Sentry isn't just software. It's a military-grade hardware appliance designed to survive the harshest recycling environments.
+                        </p>
+                    </div>
+
+                    <div className="grid lg:grid-cols-3 gap-8">
+                        {/* Feature 1 */}
+                        <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-orange-500/50 transition-all group">
+                            <div className="h-48 bg-slate-950 relative flex items-center justify-center border-b border-slate-800">
+                                <div className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:8px_8px] opacity-20"></div>
+                                <Eye className="w-20 h-20 text-blue-500 group-hover:scale-110 transition-transform duration-300" />
+                            </div>
+                            <div className="p-8">
+                                <h3 className="text-2xl font-bold text-white mb-3">Vape Hunter™ Engine</h3>
+                                <p className="text-slate-400 leading-relaxed">
+                                    Detects what others miss. Our AI reads text warnings ("Flammable") and identifies crushed, non-cylindrical vapes that legacy sensors ignore.
+                                </p>
+                            </div>
                         </div>
-                        <div className="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 hover:border-amber-500/50 transition-colors group">
-                            <Server className="w-10 h-10 text-amber-500 mb-4 group-hover:scale-110 transition-transform" />
-                            <h3 className="text-xl font-bold mb-2">128GB Unified VRAM</h3>
-                            <p className="text-neutral-400 text-sm leading-relaxed">
-                                Run Llama-3-70B or proprietary VLMs entirely on-device. No quantization necessary. No cloud latency.
-                            </p>
+
+                        {/* Feature 2 */}
+                        <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-orange-500/50 transition-all group relative">
+                            <div className="h-48 bg-slate-950 relative flex items-center justify-center border-b border-slate-800">
+                                <div className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:8px_8px] opacity-20"></div>
+                                <StopCircle className="w-20 h-20 text-red-500 group-hover:scale-110 transition-transform duration-300" />
+                            </div>
+                            <div className="p-8">
+                                <h3 className="text-2xl font-bold text-white mb-3">Hard Stop Mechanism</h3>
+                                <p className="text-slate-400 leading-relaxed">
+                                    Don't just count defects. Stop them. Sentry integrates directly with your conveyor's E-Stop circuit. When a hazard is detected, the belt kills instantly.
+                                </p>
+                            </div>
                         </div>
-                        <div className="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 hover:border-amber-500/50 transition-colors group">
-                            <ShieldCheck className="w-10 h-10 text-amber-500 mb-4 group-hover:scale-110 transition-transform" />
-                            <h3 className="text-xl font-bold mb-2">Air-Gapped Security</h3>
-                            <p className="text-neutral-400 text-sm leading-relaxed">
-                                Your proprietary defect data never leaves the chassis. Full ITAR/defense compliance out of the box.
-                            </p>
+
+                        {/* Feature 3 */}
+                        <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-orange-500/50 transition-all group">
+                            <div className="h-48 bg-slate-950 relative flex items-center justify-center border-b border-slate-800">
+                                <div className="absolute inset-0 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:8px_8px] opacity-20"></div>
+                                <Cpu className="w-20 h-20 text-orange-500 group-hover:scale-110 transition-transform duration-300" />
+                            </div>
+                            <div className="p-8">
+                                <h3 className="text-2xl font-bold text-white mb-3">Sentry OS</h3>
+                                <p className="text-slate-400 leading-relaxed">
+                                    Built on a Rust-based, military-grade embedded OS. No Windows updates. No system hangs. No rebooting. It’s an always-on safety layer.
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* Interactive Demo Section */}
-            <section id="demo" className="py-24 bg-neutral-900 border-y border-neutral-800">
+            {/* Comparison Table */}
+            <section id="comparison" className="py-24 bg-slate-900 border-y border-slate-800">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid lg:grid-cols-2 gap-12 items-center">
-                        <div>
-                            <h2 className="text-4xl font-bold mb-6">Don't Code. Just Ask.</h2>
-                            <p className="text-lg text-neutral-400 mb-8">
-                                Traditional sensors need thousands of labeled images. Sentry needs a conversation.
-                                Using the 128GB VRAM, Sentry understands context, allowing you to program subjective quality checks in English.
-                            </p>
+                    <h2 className="text-3xl font-bold mb-12 text-center">Why Sentry Wins</h2>
 
-                            <div className="space-y-4">
-                                <div className="flex items-start gap-4">
-                                    <div className="w-8 h-8 rounded-full bg-neutral-800 flex items-center justify-center shrink-0 border border-neutral-700">1</div>
-                                    <p className="text-neutral-300">Connect via HDMI or Web Interface.</p>
-                                </div>
-                                <div className="flex items-start gap-4">
-                                    <div className="w-8 h-8 rounded-full bg-neutral-800 flex items-center justify-center shrink-0 border border-neutral-700">2</div>
-                                    <p className="text-neutral-300">Type your inspection criteria naturally.</p>
-                                </div>
-                                <div className="flex items-start gap-4">
-                                    <div className="w-8 h-8 rounded-full bg-amber-500 text-black font-bold flex items-center justify-center shrink-0">3</div>
-                                    <p className="text-white font-medium">Sentry generates the inspection logic instantly.</p>
-                                </div>
+                    <div className="overflow-x-auto">
+                        <table className="w-full text-left border-collapse">
+                            <thead>
+                                <tr className="border-b border-slate-700">
+                                    <th className="py-6 px-4 text-slate-400 font-medium uppercase tracking-wider text-sm">Feature</th>
+                                    <th className="py-6 px-4 bg-orange-900/10 border-t-4 border-orange-500 text-white font-bold text-lg w-1/3">
+                                        Sentry Safety System
+                                    </th>
+                                    <th className="py-6 px-4 text-slate-300 font-bold text-lg opacity-60">Human Spotters</th>
+                                    <th className="py-6 px-4 text-slate-300 font-bold text-lg opacity-60">Massive Sorting Robots</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-800">
+                                <tr>
+                                    <td className="py-6 px-4 font-medium text-slate-300">Cost</td>
+                                    <td className="py-6 px-4 bg-orange-900/5 text-orange-400 font-bold">Low (Retrofittable)</td>
+                                    <td className="py-6 px-4 text-slate-500">High (Hourly Wages)</td>
+                                    <td className="py-6 px-4 text-slate-500">$250k+ CapEx</td>
+                                </tr>
+                                <tr>
+                                    <td className="py-6 px-4 font-medium text-slate-300">Installation</td>
+                                    <td className="py-6 px-4 bg-orange-900/5 text-white font-bold">&lt; 1 Hour (Bolt-on)</td>
+                                    <td className="py-6 px-4 text-slate-500">N/A</td>
+                                    <td className="py-6 px-4 text-slate-500">Weeks of Construction</td>
+                                </tr>
+                                <tr>
+                                    <td className="py-6 px-4 font-medium text-slate-300">Detection Method</td>
+                                    <td className="py-6 px-4 bg-orange-900/5 text-white font-bold">AI + Text Reading (OCR)</td>
+                                    <td className="py-6 px-4 text-slate-500">Fatigue-prone</td>
+                                    <td className="py-6 px-4 text-slate-500">Shape-based only</td>
+                                </tr>
+                                <tr>
+                                    <td className="py-6 px-4 font-medium text-slate-300">Action</td>
+                                    <td className="py-6 px-4 bg-orange-900/5 text-white font-bold">Physical Line Stop</td>
+                                    <td className="py-6 px-4 text-slate-500">Too slow</td>
+                                    <td className="py-6 px-4 text-slate-500">Air Jets (High maintenance)</td>
+                                </tr>
+                                <tr>
+                                    <td className="py-6 px-4 font-medium text-slate-300">Reliability</td>
+                                    <td className="py-6 px-4 bg-orange-900/5 text-white font-bold">Crash-Proof Rust OS</td>
+                                    <td className="py-6 px-4 text-slate-500">N/A</td>
+                                    <td className="py-6 px-4 text-slate-500">Windows/Linux bloat</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            {/* How It Works */}
+            <section className="py-24 bg-slate-950">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 className="text-3xl font-bold mb-16 text-center">Zero-Latency Protection</h2>
+
+                    <div className="grid md:grid-cols-3 gap-8 relative">
+                        {/* Connecting Line (Desktop) */}
+                        <div className="hidden md:block absolute top-12 left-[16%] right-[16%] h-0.5 bg-slate-800 z-0"></div>
+
+                        {/* Step 1 */}
+                        <div className="relative z-10 flex flex-col items-center text-center">
+                            <div className="w-24 h-24 bg-slate-900 rounded-full border-4 border-slate-800 flex items-center justify-center mb-6 shadow-xl">
+                                <Eye size={40} className="text-slate-300" />
                             </div>
+                            <h3 className="text-xl font-bold text-white mb-2">1. Watch</h3>
+                            <p className="text-slate-400 px-4">Sentry Camera mounts over the belt in minutes.</p>
                         </div>
 
-                        {/* Chat UI Mockup */}
-                        <div className="bg-neutral-950 rounded-xl border border-neutral-800 overflow-hidden shadow-2xl">
-                            <div className="bg-neutral-900 px-4 py-3 border-b border-neutral-800 flex items-center gap-2">
-                                <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                                <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                                <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                                <span className="ml-2 text-xs text-neutral-500 font-mono">Sentry OS v2.0 - Local Session</span>
+                        {/* Step 2 */}
+                        <div className="relative z-10 flex flex-col items-center text-center">
+                            <div className="w-24 h-24 bg-slate-900 rounded-full border-4 border-orange-600 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(234,88,12,0.3)]">
+                                <Zap size={40} className="text-orange-500" />
                             </div>
+                            <h3 className="text-xl font-bold text-white mb-2">2. Detect</h3>
+                            <p className="text-slate-400 px-4">AI Identifies a Lithium-Ion battery or Vape instantly.</p>
+                        </div>
 
-                            <div className="p-6 h-[400px] flex flex-col justify-between font-mono text-sm">
-                                <div className="space-y-6">
-
-                                    {/* AI Message */}
-                                    <div className="flex gap-4">
-                                        <div className="w-8 h-8 bg-amber-500/10 rounded flex items-center justify-center shrink-0">
-                                            <Zap size={16} className="text-amber-500" />
-                                        </div>
-                                        <div className="space-y-2">
-                                            <p className="text-amber-500">Sentry System Ready.</p>
-                                            <p className="text-neutral-300">128GB VRAM Allocation: <span className="text-green-500">OK</span></p>
-                                            <p className="text-neutral-300">Sensor Stream: <span className="text-green-500">ACTIVE (12MP Global Shutter)</span></p>
-                                            <p className="text-neutral-300">How should I inspect this line?</p>
-                                        </div>
-                                    </div>
-
-                                    {/* User Message */}
-                                    <div className="flex gap-4 flex-row-reverse">
-                                        <div className="w-8 h-8 bg-neutral-800 rounded flex items-center justify-center shrink-0">
-                                            <span className="text-xs">OP</span>
-                                        </div>
-                                        <div className="bg-neutral-800 p-3 rounded-lg text-neutral-200">
-                                            Inspect these wooden panels. Reject any panel that has a knot larger than 2cm, or if the grain direction is horizontal. Darker wood stains are acceptable.
-                                        </div>
-                                    </div>
-
-                                    {/* AI Processing */}
-                                    <div className="flex gap-4">
-                                        <div className="w-8 h-8 bg-amber-500/10 rounded flex items-center justify-center shrink-0">
-                                            <Zap size={16} className="text-amber-500" />
-                                        </div>
-                                        <div className="space-y-2">
-                                            <p className="text-neutral-300">Processing request...</p>
-                                            <div className="bg-neutral-900 border border-neutral-800 p-3 rounded text-xs text-neutral-400">
-                                                <div>&gt; Loading Wood_Grain_Llama_3_FineTune...</div>
-                                                <div>&gt; Calibrating measurement scale...</div>
-                                                <div>&gt; Setting Trigger Logic:</div>
-                                                <div className="pl-4 text-green-400">IF (Knot_Size &gt; 20mm) OR (Grain_Angle &lt; 45deg) THEN Output_Pin_4 = HIGH</div>
-                                            </div>
-                                            <p className="text-neutral-300">Configuration loaded. Ready to trigger.</p>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                {/* Input Area */}
-                                <div className="mt-4 relative">
-                                    <input
-                                        type="text"
-                                        placeholder="Refine instruction..."
-                                        className="w-full bg-neutral-900 border border-neutral-700 rounded p-3 text-white focus:outline-none focus:border-amber-500 transition-colors"
-                                    />
-                                    <button className="absolute right-2 top-2 p-1 bg-amber-500 rounded text-black hover:bg-amber-400">
-                                        <ChevronRight size={16} />
-                                    </button>
-                                </div>
+                        {/* Step 3 */}
+                        <div className="relative z-10 flex flex-col items-center text-center">
+                            <div className="w-24 h-24 bg-red-900/20 rounded-full border-4 border-red-600 flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(220,38,38,0.4)] animate-pulse">
+                                <HandStopIcon />
                             </div>
+                            <h3 className="text-xl font-bold text-white mb-2">3. Act</h3>
+                            <p className="text-slate-400 px-4">Relay triggers. Belt stops. Red light spins. Hazard removed.</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* Tech Specs */}
-            <section id="specs" className="py-24 bg-neutral-950">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-3xl font-bold mb-12 text-center">Technical Specifications</h2>
+            {/* Footer & Lead Capture */}
+            <footer className="bg-slate-900 border-t border-slate-800 pt-20 pb-10">
+                <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <div className="bg-slate-950 border border-slate-800 p-8 rounded-2xl shadow-2xl mb-16">
+                        <h2 className="text-2xl font-bold text-white mb-2">Check Your Eligibility</h2>
+                        <p className="text-slate-400 mb-8">See if your facility qualifies for the Sentry Pilot Program.</p>
 
-                    <div className="grid md:grid-cols-2 gap-y-12 gap-x-16">
-                        <div>
-                            <h3 className="text-amber-500 font-mono uppercase text-sm tracking-wider mb-4 border-b border-neutral-800 pb-2">Compute Core</h3>
-                            <dl className="space-y-4">
-                                <div className="flex justify-between">
-                                    <dt className="text-neutral-400">Processor</dt>
-                                    <dd className="font-medium">AMD Strix Halo APU</dd>
+                        <form className="space-y-4 text-left">
+                            <div>
+                                <label className="block text-sm font-medium text-slate-400 mb-1">Full Name</label>
+                                <input type="text" className="w-full bg-slate-900 border border-slate-700 rounded p-3 text-white focus:border-orange-500 focus:outline-none" placeholder="John Doe" />
+                            </div>
+                            <div className="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Facility Type</label>
+                                    <select className="w-full bg-slate-900 border border-slate-700 rounded p-3 text-white focus:border-orange-500 focus:outline-none">
+                                        <option>MRF (Material Recovery)</option>
+                                        <option>Scrap Metal Yard</option>
+                                        <option>Municipal Transfer Station</option>
+                                        <option>E-Waste Facility</option>
+                                    </select>
                                 </div>
-                                <div className="flex justify-between">
-                                    <dt className="text-neutral-400">Memory</dt>
-                                    <dd className="font-medium">128GB LPDDR5X (Unified)</dd>
+                                <div>
+                                    <label className="block text-sm font-medium text-slate-400 mb-1">Estimated Monthly Tonnage</label>
+                                    <select className="w-full bg-slate-900 border border-slate-700 rounded p-3 text-white focus:border-orange-500 focus:outline-none">
+                                        <option>&lt; 1,000 Tons</option>
+                                        <option>1,000 - 5,000 Tons</option>
+                                        <option>5,000+ Tons</option>
+                                    </select>
                                 </div>
-                                <div className="flex justify-between">
-                                    <dt className="text-neutral-400">Storage</dt>
-                                    <dd className="font-medium">2TB NVMe Gen5 SSD</dd>
-                                </div>
-                            </dl>
-                        </div>
+                            </div>
+                            <button type="button" className="w-full bg-orange-600 text-white font-bold py-4 rounded hover:bg-orange-500 transition-colors uppercase tracking-wide mt-4">
+                                Check Eligibility
+                            </button>
+                        </form>
+                    </div>
 
-                        <div>
-                            <h3 className="text-amber-500 font-mono uppercase text-sm tracking-wider mb-4 border-b border-neutral-800 pb-2">Integrated Vision</h3>
-                            <dl className="space-y-4">
-                                <div className="flex justify-between">
-                                    <dt className="text-neutral-400">Sensor</dt>
-                                    <dd className="font-medium">12MP Global Shutter CMOS</dd>
-                                </div>
-                                <div className="flex justify-between">
-                                    <dt className="text-neutral-400">Lens Mount</dt>
-                                    <dd className="font-medium">Standard C-Mount</dd>
-                                </div>
-                                <div className="flex justify-between">
-                                    <dt className="text-neutral-400">Frame Rate</dt>
-                                    <dd className="font-medium">Up to 120fps @ Full Res</dd>
-                                </div>
-                            </dl>
-                        </div>
-
-                        <div>
-                            <h3 className="text-amber-500 font-mono uppercase text-sm tracking-wider mb-4 border-b border-neutral-800 pb-2">Industrial I/O (Side B)</h3>
-                            <dl className="space-y-4">
-                                <div className="flex justify-between">
-                                    <dt className="text-neutral-400">Connector</dt>
-                                    <dd className="font-medium">6-pin Phoenix Contact</dd>
-                                </div>
-                                <div className="flex justify-between">
-                                    <dt className="text-neutral-400">Input</dt>
-                                    <dd className="font-medium">5V Opto-Isolated Trigger</dd>
-                                </div>
-                                <div className="flex justify-between">
-                                    <dt className="text-neutral-400">Output</dt>
-                                    <dd className="font-medium">Digital Relay + Analog (0-10V)</dd>
-                                </div>
-                            </dl>
-                        </div>
-
-                        <div>
-                            <h3 className="text-amber-500 font-mono uppercase text-sm tracking-wider mb-4 border-b border-neutral-800 pb-2">Connectivity (Side A)</h3>
-                            <dl className="space-y-4">
-                                <div className="flex justify-between">
-                                    <dt className="text-neutral-400">Video Out</dt>
-                                    <dd className="font-medium">HDMI 2.1</dd>
-                                </div>
-                                <div className="flex justify-between">
-                                    <dt className="text-neutral-400">Network</dt>
-                                    <dd className="font-medium">2.5GbE LAN + WiFi 7</dd>
-                                </div>
-                                <div className="flex justify-between">
-                                    <dt className="text-neutral-400">Peripherals</dt>
-                                    <dd className="font-medium">2x USB 4.0 Type-C</dd>
-                                </div>
-                            </dl>
+                    <div className="flex flex-col items-center opacity-60">
+                        <p className="text-sm font-medium text-slate-500 uppercase tracking-widest mb-4">Engineered by Alumni From</p>
+                        <div className="flex gap-8 items-center grayscale">
+                           <span className="text-xl font-bold font-serif text-slate-400">Scale AI</span>
+                           <span className="text-xl font-bold font-sans text-slate-400">amazon</span>
                         </div>
                     </div>
-                </div>
-            </section>
 
-            {/* Footer */}
-            <footer className="bg-neutral-900 border-t border-neutral-800 py-12">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
-                    <div className="flex items-center gap-2 mb-4 md:mb-0">
-                        <div className="w-6 h-6 bg-amber-600 rounded-sm flex items-center justify-center">
-                            <Eye className="text-black w-4 h-4" />
+                    <div className="mt-20 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center text-sm text-slate-600">
+                        <div className="flex items-center gap-2 mb-4 md:mb-0">
+                            <ShieldAlert size={16} />
+                            <span className="font-bold">SENTRY INDUSTRIAL</span>
                         </div>
-                        <span className="font-bold tracking-tighter text-neutral-300">SENTRY</span>
-                    </div>
-                    <div className="text-neutral-500 text-sm">
-                        &copy; 2025 Sentry Industrial Intelligence. All rights reserved.
+                        <p>&copy; 2025 Sentry Safety Systems. All rights reserved.</p>
                     </div>
                 </div>
             </footer>
         </div>
     );
 };
+
+// Custom Icon for the Stop Hand
+const HandStopIcon = () => (
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-red-500">
+        <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0" />
+        <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2" />
+        <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8" />
+        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+    </svg>
+);
 
 export default SentryWebsite;
